@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shrey and Anju</title>
+<meta name="claude:search" content="An anniversary website for a couple styled like a streaming show, with a profile screen, a cover with a love note, rows of photo posters, video clips and a playable episode.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* cinema black, single theme */
+:root{--bg:#0b0a0c;--ink:#fff;--soft:#c9c4ca;--rose:#ff4f7b;--d:'Caveat',cursive;--b:'Karla',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+[hidden]{display:none!important}
+.brand{font:700 2rem var(--d);color:var(--rose)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+:root{scroll-behavior:smooth}
+body{overflow-x:hidden}
+#who{min-height:100svh;padding:28px 18px}
+#who h1{max-width:760px;line-height:1.25;text-wrap:balance}
+.profile{transition:transform .22s ease}
+.profile:hover{transform:translateY(-4px)}
+.profile img{box-shadow:0 12px 34px #0008}
+.hero{min-height:88svh;min-height:88svh;padding:clamp(18px,4vw,48px);background-position:center 24%}
+.hero::after{background:linear-gradient(0deg,var(--bg) 1%,#0b0a0ce8 25%,#0b0a0c72 58%,#0b0a0c12 100%)}
+.info{max-width:620px;padding-top:70px}
+.info>p:not(.top):not(.goals):not(.music-note){max-width:58ch}
+.act button{min-height:46px;transition:transform .18s ease,filter .18s ease}
+.act button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.act button:active{transform:translateY(0)}
+.act button#songBtn{background:var(--rose);color:#fff}
+.music-note{font-size:.9rem;color:#f3b7c8;margin:8px 0}
+section{margin-top:34px;padding-inline:clamp(12px,2vw,24px)}
+section h2{margin-bottom:12px}
+.row{scrollbar-width:thin;scrollbar-color:#777 #242226;overscroll-behavior-inline:contain}
+.card{flex-basis:clamp(138px,16vw,190px);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0008}
+.card:focus-visible,.arrow:focus-visible,.x:focus-visible,#again:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.arrow{opacity:.88;transition:opacity .2s ease}
+.arrow:hover{opacity:1}
+footer{padding:54px 18px 70px}
+dialog{background:#050505}
+dialog .title{font-size:clamp(1rem,3vw,1.3rem)}
+#end{padding:clamp(22px,5vw,54px)}
+@media(max-width:640px){
+  .brand{font-size:1.65rem}
+  .hero{min-height:92svh;padding:18px 14px 24px;background-position:54% center}
+  .info{padding-top:90px}
+  .info h1{font-size:clamp(3.5rem,19vw,5.2rem)}
+  .info>p{font-size:.96rem}
+  dl{font-size:.84rem;gap:4px 10px}
+  .act{gap:8px}
+  .act button{padding:10px 14px;flex:1 1 auto}
+  section{margin-top:26px}
+  .card{flex-basis:142px}
+  .arrow{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  .profile,.act button,.card,.arrow{transition:none}
+}
+</style>
+
+</head>
+<body>
+<style>
+#who{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px}
+#who .brand{position:absolute;top:14px;left:18px}
+#who h1{font-weight:400;font-size:clamp(1.5rem,6vw,2.6rem);margin:0}
+.profile{background:none;border:0;padding:0;font-weight:700}
+.profile img{display:block;width:170px;height:170px;object-fit:cover;border-radius:6px;margin-bottom:10px;border:3px solid transparent}
+.profile:hover img{border-color:#fff}
+</style>
+<div id="who"><div class="brand">♥ Our Story</div><h1>Whose anniversary are we celebrating?</h1>
+<button type="button" class="profile" id="enter"><img src="g01.jpg" alt="">Shrey &amp; Anju</button></div>
+
+<main id="home" hidden>
+<style>
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;background:url(g20.jpg) center 20%/cover;padding:20px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,#0b0a0ccc 40%,#0b0a0c22 75%)}
+.hero>.brand{position:absolute;z-index:1;top:14px;left:18px;text-shadow:0 2px 6px #000}
+.info{position:relative;z-index:1;max-width:560px;text-shadow:0 1px 4px #000}
+.info h1{font:700 clamp(4rem,18vw,7rem)/.9 var(--d);color:var(--rose);margin:0 0 10px;transform:rotate(-4deg)}
+.top b{background:var(--rose);border-radius:4px;padding:2px 6px;margin-right:8px;font-size:.75rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;color:var(--soft);font-size:.9rem}dd{margin:0}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.act button{border:0;border-radius:5px;padding:10px 22px;font-weight:700;background:#fff;color:#000}
+.act button+button{background:#6d6a70cc;color:#fff}
+.goals{color:#5fd97a;font-weight:700}
+section{padding:0 16px;margin-top:30px}h2{font-size:1.15rem;margin:0 0 8px}
+.wrap{position:relative}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.card{flex:0 0 150px;scroll-snap-align:start;position:relative;padding:0;border:0;background:#222;border-radius:6px;overflow:hidden;aspect-ratio:2/3}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card span{position:absolute;inset:auto 0 0;padding:22px 6px 6px;background:linear-gradient(transparent,#000d);font:700 1.15rem/1.1 var(--d)}
+.arrow{position:absolute;top:40%;z-index:2;border:0;background:#000b;border-radius:50%;width:40px;height:40px;font-size:1.6rem;line-height:1}
+.l{left:0}.r{right:0}
+footer{text-align:center;padding:50px 20px;font:700 2rem var(--d);color:var(--rose)}
+</style>
+<div class="hero"><div class="brand">♥ Our Story</div><div class="info">
+<h1>love you!</h1>
+<p class="top"><b>TOP 01</b>Couple of the year</p>
+<p>Every day with you feels like a new chapter, full of laughter, rain, long walks and quiet moments that mean everything.</p>
+<p id="more" hidden>Thank you for loving me, standing by me and filling my life with light. I am grateful for every memory we have made and all the ones still to come.</p>
+<dl><dt>Starring</dt><dd>Shrey, Anju</dd><dt>Date</dt><dd>31 December · 2nd anniversary</dd><dt>Genre</dt><dd>Romantic flashbacks, crazy memories</dd></dl>
+<div class="act"><button type="button" id="play">▶ Play</button><button type="button" id="moreBtn">More info</button><button type="button" id="songBtn" aria-label="Play or pause Snowman">♫ Play our song</button></div>
+<audio id="song" src="snowman.mp3" preload="none" loop></audio>
+<p class="music-note" id="musicNote">Our song: Snowman · Sia</p>
+<p class="goals">100% couple goals</p></div></div>
+<section><h2>Rain and green hills</h2><div class="wrap"><button type="button" class="arrow l" aria-label="Scroll left">‹</button><div class="row"><button type="button" class="card" aria-label="Enlarge: Us and the waterfalls"><img src="g01.jpg" loading="lazy" alt="Us and the waterfalls"><span>Us and the waterfalls</span></button><button type="button" class="card" aria-label="Enlarge: Lost in each other"><img src="g02.jpg" loading="lazy" alt="Lost in each other"><span>Lost in each other</span></button><button type="button" class="card" aria-label="Enlarge: On top of the world"><img src="g03.jpg" loading="lazy" alt="On top of the world"><span>On top of the world</span></button><button type="button" class="card" aria-label="Enlarge: Watching the mist"><img src="g04.jpg" loading="lazy" alt="Watching the mist"><span>Watching the mist</span></button><button type="button" class="card" aria-label="Enlarge: That look"><img src="g05.jpg" loading="lazy" alt="That look"><span>That look</span></button><button type="button" class="card" aria-label="Enlarge: Rain, hair and laughter"><img src="g06.jpg" loading="lazy" alt="Rain, hair and laughter"><span>Rain, hair and laughter</span></button><button type="button" class="card" aria-label="Enlarge: Just us"><img src="g07.jpg" loading="lazy" alt="Just us"><span>Just us</span></button><button type="button" class="card" aria-label="Enlarge: A walk in the green"><img src="g08.jpg" loading="lazy" alt="A walk in the green"><span>A walk in the green</span></button><button type="button" class="card" aria-label="Enlarge: By the falls"><img src="g09.jpg" loading="lazy" alt="By the falls"><span>By the falls</span></button><button type="button" class="card" aria-label="Enlarge: Soaked and happy"><img src="g10.jpg" loading="lazy" alt="Soaked and happy"><span>Soaked and happy</span></button><button type="button" class="card" aria-label="Enlarge: Mirror moment"><img src="g11.jpg" loading="lazy" alt="Mirror moment"><span>Mirror moment</span></button><button type="button" class="card" aria-label="Enlarge: Hold me close"><img src="g12.jpg" loading="lazy" alt="Hold me close"><span>Hold me close</span></button></div><button type="button" class="arrow r" aria-label="Scroll right">›</button></div></section>
+<section><h2>Mumbai evenings</h2><div class="wrap"><button type="button" class="arrow l" aria-label="Scroll left">‹</button><div class="row"><button type="button" class="card" aria-label="Enlarge: Waves behind us"><img src="g13.jpg" loading="lazy" alt="Waves behind us"><span>Waves behind us</span></button><button type="button" class="card" aria-label="Enlarge: Sea and city"><img src="g14.jpg" loading="lazy" alt="Sea and city"><span>Sea and city</span></button><button type="button" class="card" aria-label="Enlarge: Hand in hand"><img src="g15.jpg" loading="lazy" alt="Hand in hand"><span>Hand in hand</span></button><button type="button" class="card" aria-label="Enlarge: Walking together"><img src="g16.jpg" loading="lazy" alt="Walking together"><span>Walking together</span></button><button type="button" class="card" aria-label="Enlarge: Our kind of evening"><img src="g17.jpg" loading="lazy" alt="Our kind of evening"><span>Our kind of evening</span></button><button type="button" class="card" aria-label="Enlarge: At the Gateway"><img src="g18.jpg" loading="lazy" alt="At the Gateway"><span>At the Gateway</span></button><button type="button" class="card" aria-label="Enlarge: City lights"><img src="g19.jpg" loading="lazy" alt="City lights"><span>City lights</span></button></div><button type="button" class="arrow r" aria-label="Scroll right">›</button></div></section>
+<section><h2>Blessings and celebrations</h2><div class="wrap"><button type="button" class="arrow l" aria-label="Scroll left">‹</button><div class="row"><button type="button" class="card" aria-label="Enlarge: Golden hour on the water"><img src="g20.jpg" loading="lazy" alt="Golden hour on the water"><span>Golden hour on the water</span></button><button type="button" class="card" aria-label="Enlarge: Framed by the arch"><img src="g21.jpg" loading="lazy" alt="Framed by the arch"><span>Framed by the arch</span></button><button type="button" class="card" aria-label="Enlarge: Together in prayer"><img src="g22.jpg" loading="lazy" alt="Together in prayer"><span>Together in prayer</span></button><button type="button" class="card" aria-label="Enlarge: Under a thousand lights"><img src="g23.jpg" loading="lazy" alt="Under a thousand lights"><span>Under a thousand lights</span></button><button type="button" class="card" aria-label="Enlarge: A new ride, with blessings"><img src="g24.jpg" loading="lazy" alt="A new ride, with blessings"><span>A new ride, with blessings</span></button><button type="button" class="card" aria-label="Enlarge: Festive glow"><img src="g25.jpg" loading="lazy" alt="Festive glow"><span>Festive glow</span></button></div><button type="button" class="arrow r" aria-label="Scroll right">›</button></div></section>
+<section><h2>Everyday us</h2><div class="wrap"><button type="button" class="arrow l" aria-label="Scroll left">‹</button><div class="row"><button type="button" class="card" aria-label="Enlarge: Making him laugh"><img src="g26.jpg" loading="lazy" alt="Making him laugh"><span>Making him laugh</span></button><button type="button" class="card" aria-label="Enlarge: A stolen kiss"><img src="g27.jpg" loading="lazy" alt="A stolen kiss"><span>A stolen kiss</span></button><button type="button" class="card" aria-label="Enlarge: Trying on caps"><img src="g28.jpg" loading="lazy" alt="Trying on caps"><span>Trying on caps</span></button><button type="button" class="card" aria-label="Enlarge: Leaning on you"><img src="g29.jpg" loading="lazy" alt="Leaning on you"><span>Leaning on you</span></button><button type="button" class="card" aria-label="Enlarge: Home, the best part"><img src="g30.jpg" loading="lazy" alt="Home, the best part"><span>Home, the best part</span></button></div><button type="button" class="arrow r" aria-label="Scroll right">›</button></div></section>
+<section><h2>Moments in motion</h2><div class="row"><button type="button" class="card clip" data-src="clip1.mp4" aria-label="Play An evening out"><img src="v1.jpg" alt="An evening out"><span>▶ An evening out</span></button><button type="button" class="card clip" data-src="clip2.mp4" aria-label="Play Evening walk"><img src="v2.jpg" alt="Evening walk"><span>▶ Evening walk</span></button><button type="button" class="card clip" data-src="clip3.mp4" aria-label="Play Train ride"><img src="v3.jpg" alt="Train ride"><span>▶ Train ride</span></button><button type="button" class="card clip" data-src="clip4.mp4" aria-label="Play City lights"><img src="v4.jpg" alt="City lights"><span>▶ City lights</span></button></div></section>
+<footer>Happy 2nd anniversary, Shrey &amp; Anju ♥</footer>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;overflow:hidden}
+dialog img.full,dialog video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.x{position:absolute;top:12px;right:12px;z-index:3;border:0;background:#000a;border-radius:50%;width:42px;height:42px}
+.title{position:absolute;top:18px;left:16px;right:64px;z-index:2;font-weight:700;text-shadow:0 1px 4px #000}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:var(--rose);z-index:2}
+.zoom{animation:z 3.5s linear both}@keyframes z{to{transform:scale(1.08)}}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:28px 20px;background:linear-gradient(transparent 40%,#000d),url(g07.jpg) center/cover}
+#end p{margin:0;font:700 clamp(2.4rem,10vw,4.5rem)/1 var(--d);text-shadow:0 0 14px var(--rose)}
+#again{align-self:flex-end;background:#fff;color:#000;border:0;border-radius:5px;padding:10px 20px;font-weight:700}
+</style>
+<dialog id="player" aria-label="Episode"><div class="title">♥ Happy 2nd anniversary, Shrey &amp; Anju</div><button type="button" class="x" aria-label="Close">✕</button>
+<img class="full" id="pic" alt=""><video id="vid" playsinline controls hidden></video>
+<div id="end" hidden><p>Happy 2nd Anniversary!</p><span>Shrey ♥ Anju · 31 December</span><button type="button" id="again">Play again</button></div>
+<div class="bar" id="bar"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),player=$('player'),pic=$('pic'),vid=$('vid'),end=$('end'),bar=$('bar');
+const film=['g01','g07','g08','g09','clip1','g13','g14','g15','clip2','g20','g21','g23','clip3','g26','g27','g29','clip4','g18','g05'];
+const song=$('song');
+function syncSongButton(){
+  const playing=!song.paused;
+  $('songBtn').textContent=playing?'♫ Pause our song':'♫ Play our song';
+  $('songBtn').setAttribute('aria-pressed',String(playing));
+  $('musicNote').textContent=playing?'Now playing: Snowman · Sia':'Our song: Snowman · Sia';
+}
+$('songBtn').onclick=()=>{
+  if(song.paused){song.play().then(syncSongButton).catch(()=>{$('musicNote').textContent='Tap Play our song to start the music';});}
+  else{song.pause();syncSongButton();}
+};
+song.addEventListener('play',syncSongButton);
+song.addEventListener('pause',syncSongButton);
+song.addEventListener('ended',syncSongButton);
+let list=[],n=0,timer,episode=false;
+$('enter').onclick=()=>{$('who').hidden=true;$('home').hidden=false;scrollTo(0,0)};
+$('moreBtn').onclick=()=>{const m=$('more');m.hidden=!m.hidden;$('moreBtn').textContent=m.hidden?'More info':'Less info'};
+function show(){
+clearTimeout(timer);vid.pause();end.hidden=true;
+if(n>=list.length){if(!episode){player.close();return}pic.hidden=vid.hidden=true;end.hidden=false;bar.style.width='100%';return}
+const s=list[n],isVid=s.startsWith('clip');bar.style.width=(n+1)/list.length*100+'%';
+pic.hidden=isVid;vid.hidden=!isVid;
+if(isVid){vid.src=s.replace('.mp4','')+'.mp4';vid.muted=episode&&!!song.src;vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{})})}
+else{pic.src=s+'.jpg';pic.classList.remove('zoom');void pic.offsetWidth;if(episode){pic.classList.add('zoom');timer=setTimeout(next,3500)}}
+}
+function next(){n++;show()}
+function open(items,ep){list=items;n=0;episode=ep;player.showModal();show()}
+vid.addEventListener('ended',next);
+$('play').onclick=()=>{if(song.src){song.currentTime=0;song.play().then(syncSongButton).catch(()=>{})}open(film,true)};
+$('again').onclick=()=>{n=0;if(song.src){song.currentTime=0;song.play().then(syncSongButton).catch(()=>{})}show()};
+pic.onclick=()=>episode?next():player.close();
+player.querySelector('.x').onclick=()=>player.close();
+player.addEventListener('close',()=>{clearTimeout(timer);vid.pause();song.pause();syncSongButton()});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>open([c.dataset.src||c.firstElementChild.getAttribute('src').replace('.jpg','')],false));
+document.querySelectorAll('.arrow').forEach(a=>a.onclick=()=>a.parentNode.querySelector('.row').scrollBy({left:a.classList.contains('l')?-320:320,behavior:'smooth'}));
+</script>
+</body>
+</html>
